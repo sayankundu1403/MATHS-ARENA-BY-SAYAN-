@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sayan Kundu's JEE Maths Arena</title>
+    <meta
+      name="description"
+      content="A premium interactive quiz and handwritten question paper platform for JEE Maths by Sayan Kundu."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=host-ready1" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <canvas class="math-canvas" id="mathCanvas" aria-hidden="true"></canvas>
+      <div class="math-orbit" aria-hidden="true">
+        <span>∫</span>
+        <span>Σ</span>
+        <span>π</span>
+        <span>√</span>
+        <span>∞</span>
+        <span>θ</span>
+        <span>Δ</span>
+        <span>ƒ</span>
+      </div>
+      <header class="topbar" aria-label="Primary navigation">
+        <a class="brand" href="#home" aria-label="Sayan Kundu Maths Arena home">
+          <span class="brand-mark">
+            <img src="assets/math-logo.svg" alt="" />
+          </span>
+          <span>
+            <strong>Sayan Kundu</strong>
+            <small>JEE Maths</small>
+          </span>
+          <span class="brand-avatar" aria-hidden="true">
+            <img src="assets/sayan-profile.svg" alt="" />
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main menu">
+          <a href="#focus">Practice</a>
+          <a href="#daily-arena">Daily</a>
+          <a href="#mega-os">Mega OS</a>
+          <a href="#arena">Arena</a>
+          <a href="#resource-hub">Resource Hub</a>
+          <a href="#community">Community</a>
+          <a href="pages/paper-library.html">Library</a>
+          <a href="pages/Practice-arena.html">Practice</a>
+          <a href="#papers">Papers</a>
+          <a href="#method">Method</a>
+          <a href="#discuss">Discuss</a>
+          <a href="#pricing">Store</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+            <i data-lucide="moon"></i>
+          </button>
+          <a class="nav-cta" href="#papers">Get Papers</a>
+          <button class="menu-btn" id="menuToggle" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero section" id="home">
+          <div class="hero-media" aria-hidden="true">
+            <img
+              src="assets/math-arena-hero.svg"
+              alt=""
+            />
+          </div>
+          <div class="hero-overlay" aria-hidden="true"></div>
+
+          <div class="hero-content">
+            <div class="hero-copy">
+              <p class="eyebrow">
+                <span class="live-dot"></span>
+                JEE Maths Practice System
+              </p>
+              <h1>JEE Maths Arena for serious problem solving</h1>
+              <p class="hero-lede">
+                A full-screen premium arena for timed solving, curated paper links,
+                guided practice, weak-topic tracking, and a clean study flow built
+                for serious JEE Maths.
+              </p>
+              <div class="hero-badges" aria-label="Platform highlights">
+                <span><i data-lucide="target"></i> Topic-wise practice</span>
+                <span><i data-lucide="file-check-2"></i> Paper Resource Hub</span>
+                <span><i data-lucide="message-square-text"></i> Guided question flow</span>
+              </div>
+              <div class="hero-actions">
+                <a class="btn primary" href="#arena">
+                  <i data-lucide="play"></i>
+                  Start Live Quiz
+                </a>
+                <a class="btn secondary" href="#papers">
+                  <i data-lucide="download"></i>
+                  Browse Papers
+                </a>
+              </div>
+              <div class="quick-proof" aria-label="Launch proof points">
+                <span><strong>12+</strong> curated resources</span>
+                <span><strong>Full</strong> screen arena</span>
+                <span><strong>3</strong> support pages</span>
+              </div>
+            </div>
+
+            <div class="mentor-stack">
+              <aside class="mentor-card" aria-label="Sayan Kundu credentials">
+                <div class="mentor-photo">
+                  <img src="assets/sayan-profile.svg" alt="Sayan Kundu" />
+                </div>
+                <div class="mentor-copy">
+                  <p class="eyebrow">Your Maths Mentor</p>
+                  <h2>Sayan Kundu</h2>
+                  <p>Maths wizard for serious JEE preparation, proof-based thinking, and high-pressure problem solving.</p>
+                </div>
+                <div class="credential-grid" aria-label="Sayan Kundu achievements">
+                  <span><strong>99.1</strong> JEE Main percentile</span>
+                  <span><strong>99.4</strong> Maths percentile</span>
+                  <span><strong>IOQM</strong> Qualified</span>
+                  <span><strong>SOF IMO</strong> Medalist</span>
+                  <span><strong>Maths</strong> Wizard</span>
+                  <span><strong>JEE</strong> Mentor</span>
+                </div>
+              </aside>
+
+              <div class="hero-console" aria-label="Live platform preview">
+              <div class="console-top">
+                <span>Today's Focus: Practice</span>
+                <strong id="heroTimer">25:00</strong>
+              </div>
+              <div class="app-nav" aria-label="Arena preview navigation">
+                <span class="active">Practice</span>
+                <span>Contests</span>
+                <span>Discuss</span>
+                <span>Leaderboard</span>
+              </div>
+              <div class="question-card">
+                <div class="question-meta">
+                  <span>JEE Maths</span>
+                  <span>Multi Correct</span>
+                </div>
+                <p>
+                  If f(x)=x<sup>3</sup> - 3x + a has three distinct real roots forming an
+                  arithmetic progression, find all possible values of a.
+                </p>
+                <div class="mini-options">
+                  <button data-hero-answer="wrong">-2</button>
+                  <button data-hero-answer="right">0</button>
+                  <button data-hero-answer="wrong">2</button>
+                  <button data-hero-answer="wrong">4</button>
+                </div>
+                <div class="micro-feedback" id="heroFeedback">
+                  Tap an option to test the arena.
+                </div>
+              </div>
+              <div class="hero-stats">
+                <span><strong>PYQ</strong> resource links</span>
+                <span><strong>Guided</strong> practice path</span>
+                <span><strong>∞</strong> performance feedback</span>
+              </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section strip">
+          <div class="strip-item">
+            <span>Built for</span>
+            <strong>JEE Maths</strong>
+          </div>
+          <div class="strip-item">
+            <span>Includes</span>
+            <strong>Quiz + PDF Vault</strong>
+          </div>
+          <div class="strip-item">
+            <span>Created by</span>
+            <strong>Sayan Kundu</strong>
+          </div>
+          <div class="strip-item">
+            <span>Mode</span>
+            <strong>Focused Practice</strong>
+          </div>
+        </section>
+
+        <section class="section diagnostic" id="diagnostic">
+          <div class="diagnostic-copy">
+            <p class="eyebrow">Smart Start</p>
+            <h2>Pick a weak area and get a sharp practice route instantly</h2>
+            <p>
+              Students should not have to guess what to solve first. This planner
+              turns the paper store into a guided study system with a topic, a time
+              box, and the next action after the attempt.
+            </p>
+          </div>
+          <div class="diagnostic-board" aria-label="Practice planner">
+            <div class="topic-picker">
+              <button class="planner-chip active" data-plan-topic="calculus">
+                <i data-lucide="calculator"></i>
+                Calculus
+              </button>
+              <button class="planner-chip" data-plan-topic="algebra">
+                <i data-lucide="sigma"></i>
+                Algebra
+              </button>
+              <button class="planner-chip" data-plan-topic="geometry">
+                <i data-lucide="circle-dot"></i>
+                Geometry
+              </button>
+              <button class="planner-chip" data-plan-topic="vectors">
+                <i data-lucide="move-3d"></i>
+                Vectors
+              </button>
+            </div>
+            <div class="planner-result" id="plannerResult">
+              <span>Recommended route</span>
+              <h3>Calculus pressure drill</h3>
+              <p>Attempt 12 mixed questions in 35 minutes, then mark every step where a theorem was used without checking conditions.</p>
+              <div class="planner-steps">
+                <strong>1. Limits warm-up</strong>
+                <strong>2. AOD timed block</strong>
+                <strong>3. Error notebook</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section daily-arena" id="daily-arena">
+          <div class="daily-hero">
+            <div>
+              <p class="eyebrow">Daily Solve Arena</p>
+              <h2>One serious JEE Advanced problem every day, solved with depth</h2>
+              <p>
+                Inspired by the discipline of daily problem-solving communities:
+                students get a fresh challenge, a time window, a difficulty signal,
+                and a discussion prompt after attempting it honestly.
+              </p>
+            </div>
+            <a class="btn primary" href="#arena">
+              <i data-lucide="swords"></i>
+              Enter Today's Arena
+            </a>
+          </div>
+          <div class="arena-stack">
+            <article class="daily-card main-challenge">
+              <div class="challenge-top">
+                <span class="pill">JEE Advanced</span>
+                <strong>Day 18 Challenge</strong>
+              </div>
+              <h3>Parameter roots and hidden symmetry</h3>
+              <p>
+                Solve without jumping to formulas. First identify what the roots
+                must satisfy, then decide which condition actually restricts the
+                parameter.
+              </p>
+              <div class="challenge-meta">
+                <span><i data-lucide="timer"></i> 18 min</span>
+                <span><i data-lucide="flame"></i> Hard</span>
+                <span><i data-lucide="users"></i> 184 attempts</span>
+              </div>
+            </article>
+            <article class="daily-card streak-card">
+              <span>Current Streak</span>
+              <strong>07 days</strong>
+              <p>Keep the chain alive by solving before watching the solution.</p>
+            </article>
+            <article class="daily-card accuracy-card">
+              <span>Accuracy Target</span>
+              <strong>72%</strong>
+              <p>A good arena is not easy. It should expose weak thinking.</p>
+            </article>
+            <article class="daily-card submit-card">
+              <span>Question Drop</span>
+              <strong>Submit a doubt</strong>
+              <p>Students can request the next paper topic or upload a problem idea.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section mega-os" id="mega-os">
+          <div class="mega-lead">
+            <p class="eyebrow">Beyond A Quiz Page</p>
+            <h2>A complete JEE Maths command center: arena, papers, rankings, revision, doubts, and analytics</h2>
+            <p>
+              This section turns the website into a full preparation operating
+              system. Students can enter a daily arena, use resource links,
+              track weak chapters, compare attempts, and return for community
+              discussion after every serious solve.
+            </p>
+          </div>
+          <div class="mega-grid">
+            <article class="mega-card mega-primary">
+              <span>Command Center</span>
+              <h3>One screen for the whole grind</h3>
+              <div class="mega-dashboard" aria-label="Preparation dashboard preview">
+                <div><strong>Daily Arena</strong><span>1 hard problem</span></div>
+                <div><strong>Paper PYQs</strong><span>resource links</span></div>
+                <div><strong>Weak Topics</strong><span>live review</span></div>
+                <div><strong>Leaderboard</strong><span>weekly ranks</span></div>
+              </div>
+            </article>
+            <article class="mega-card">
+              <i data-lucide="line-chart"></i>
+              <h3>Attempt Analytics</h3>
+              <p>Accuracy, time spent, skipped questions, and chapter weakness are shown like a serious test platform.</p>
+            </article>
+            <article class="mega-card">
+              <i data-lucide="library-big"></i>
+              <h3>Paper Resource Hub</h3>
+              <p>Paper resources open from inside your site so students can jump straight into real PYQ practice.</p>
+            </article>
+            <article class="mega-card">
+              <i data-lucide="message-circle-question"></i>
+              <h3>Doubt Loop</h3>
+              <p>Every hard problem can lead into a discussion prompt, mistake note, and re-attempt plan.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section focus-board" id="focus">
+          <div class="focus-lead">
+            <p class="eyebrow">Solve Arena Inspired Flow</p>
+            <h2>Practice, contests, discussion, and progress in one clean command center</h2>
+            <p>
+              The page now behaves like a serious study product, not just a shop.
+              Students can understand the system, attempt sample questions, explore
+              paper packs, and see how every PDF fits into a disciplined JEE Maths
+              routine.
+            </p>
+          </div>
+          <div class="focus-grid">
+            <article class="focus-card focus-large">
+              <div class="card-kicker">Today's Focus</div>
+              <h3>Practice Sprint: Calculus traps and algebra checks</h3>
+              <p>
+                A daily practice block that tells students exactly what to solve,
+                how long to spend, and what to review after the attempt.
+              </p>
+              <div class="focus-steps">
+                <span>01. Warm-up</span>
+                <span>02. Timed quiz</span>
+                <span>03. Download paper</span>
+                <span>04. Error review</span>
+              </div>
+            </article>
+            <article class="focus-card">
+              <i data-lucide="swords"></i>
+              <h3>Contests</h3>
+              <p>Weekly paper drops can become timed contests with score windows and result summaries.</p>
+            </article>
+            <article class="focus-card">
+              <i data-lucide="book-open-check"></i>
+              <h3>Practice</h3>
+              <p>Students solve selected questions before buying the full handwritten PDF.</p>
+            </article>
+            <article class="focus-card">
+              <i data-lucide="messages-square"></i>
+              <h3>Discuss</h3>
+              <p>Each paper can have a doubt prompt, common mistake note, and solution discussion cue.</p>
+            </article>
+            <article class="focus-card">
+              <i data-lucide="bar-chart-3"></i>
+              <h3>Progress</h3>
+              <p>Attempts, accuracy, weak topics, and download history can be added as real data later.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section arena" id="arena">
+          <div class="section-heading">
+            <p class="eyebrow">Interactive Platform</p>
+            <h2>One dashboard for quizzes, paper vaults, analytics, and premium downloads</h2>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Platform sections">
+            <button class="tab active" data-tab="quiz" role="tab" aria-selected="true">
+              <i data-lucide="brain-circuit"></i>
+              Quiz Arena
+            </button>
+            <button class="tab" data-tab="vault" role="tab" aria-selected="false">
+              <i data-lucide="folder-lock"></i>
+              Paper Vault
+            </button>
+            <button class="tab" data-tab="rank" role="tab" aria-selected="false">
+              <i data-lucide="trophy"></i>
+              Leaderboard
+            </button>
+            <button class="tab" data-tab="mentor" role="tab" aria-selected="false">
+              <i data-lucide="route"></i>
+              Roadmap
+            </button>
+          </div>
+
+          <div class="tab-panels">
+            <article class="panel active" id="quiz" role="tabpanel">
+              <div class="quiz-layout">
+                <div class="quiz-main">
+                  <div class="quiz-head">
+                    <div>
+                      <span class="pill">Question <span id="questionNumber">1</span>/<span id="questionTotal">10</span></span>
+                      <h3 id="questionTitle">Functions Sprint</h3>
+                    </div>
+                    <div class="timer" aria-label="Quiz timer">
+                      <i data-lucide="timer"></i>
+                      <span id="quizTimer">10:00</span>
+                    </div>
+                  </div>
+                  <div class="progress-track" aria-label="Quiz progress">
+                    <span id="quizProgress"></span>
+                  </div>
+                  <p class="quiz-question" id="quizQuestion"></p>
+                  <div class="option-grid" id="optionGrid"></div>
+                  <div class="quiz-actions">
+                    <button class="btn secondary" id="prevQuestion">
+                      <i data-lucide="arrow-left"></i>
+                      Previous
+                    </button>
+                    <button class="btn primary" id="nextQuestion">
+                      Next
+                      <i data-lucide="arrow-right"></i>
+                    </button>
+                  </div>
+                </div>
+                <aside class="quiz-side">
+                  <div class="arena-mentor-card">
+                    <img src="assets/sayan-profile.svg" alt="Sayan Kundu" />
+                    <div>
+                      <span>Mentor</span>
+                      <strong>Sayan Kundu</strong>
+                      <p>99.1 percentile JEE Main · 99.4 Maths · IOQM Qualified · SOF IMO Medalist</p>
+                    </div>
+                  </div>
+                  <h3>Performance Meter</h3>
+                  <div class="score-ring">
+                    <span id="scorePercent">0%</span>
+                  </div>
+                  <p id="scoreText">Answer a question to activate your score.</p>
+                  <div class="topic-tags" id="topicTags"></div>
+                  <button class="btn ghost full" id="resetQuiz">
+                    <i data-lucide="rotate-ccw"></i>
+                    Reset Quiz
+                  </button>
+                </aside>
+              </div>
+            </article>
+
+            <article class="panel" id="vault" role="tabpanel">
+              <div class="vault-grid">
+                <div class="vault-copy">
+                  <span class="pill">Seller Ready</span>
+                  <h3>Upload your handmade PDFs and sell them as premium packs</h3>
+                  <p>
+                    The vault already has sample downloadable papers. When you send
+                    your real PDFs, replace the sample files or use the upload area to
+                    preview how buyers will download them.
+                  </p>
+                  <label class="upload-box" for="paperUpload">
+                    <i data-lucide="upload-cloud"></i>
+                    <span>Drop in Sayan Kundu's handmade PDFs</span>
+                    <small>PDF files appear instantly as buyer-ready download cards.</small>
+                    <input id="paperUpload" type="file" accept="application/pdf" multiple />
+                  </label>
+                </div>
+                <div class="paper-list" id="uploadedPapers"></div>
+              </div>
+            </article>
+
+            <article class="panel" id="rank" role="tabpanel">
+              <div class="leaderboard">
+                <div class="leaderboard-hero">
+                  <img
+                    src="assets/math-arena-rank.svg"
+                    alt="Students solving maths questions together"
+                  />
+                </div>
+                <div class="rank-table" id="rankTable"></div>
+              </div>
+            </article>
+
+            <article class="panel" id="mentor" role="tabpanel">
+              <div class="roadmap" id="roadmap"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section community" id="community">
+          <div class="section-heading split">
+            <div>
+              <p class="eyebrow">Community Arena</p>
+              <h2>Make solving feel competitive, social, and repeatable</h2>
+            </div>
+            <p class="section-note">
+              A premium JEE platform needs more than files. It needs visible
+              progress, student discussions, doubt prompts, and weekly ranking.
+            </p>
+          </div>
+          <div class="community-grid">
+            <article class="community-panel doubt-panel">
+              <div class="panel-title">
+                <i data-lucide="message-square-warning"></i>
+                <h3>Live Doubt Wall</h3>
+              </div>
+              <div class="doubt-list">
+                <div>
+                  <strong>Why is the equality case invalid here?</strong>
+                  <span>Calculus Trap Set · 12 replies</span>
+                </div>
+                <div>
+                  <strong>Can this conic locus be solved using T = S1?</strong>
+                  <span>Coordinate Vault · 8 replies</span>
+                </div>
+                <div>
+                  <strong>How do I choose between AM-GM and substitution?</strong>
+                  <span>Algebra Combat · 15 replies</span>
+                </div>
+              </div>
+            </article>
+            <article class="community-panel weekly-panel">
+              <div class="panel-title">
+                <i data-lucide="trophy"></i>
+                <h3>Weekly Battle</h3>
+              </div>
+              <div class="battle-meter" aria-label="Weekly battle completion">
+                <span style="width: 68%"></span>
+              </div>
+              <p>68% of students finished the current mixed-paper challenge.</p>
+              <div class="battle-stats">
+                <span><strong>312</strong> attempts</span>
+                <span><strong>41</strong> perfect solves</span>
+                <span><strong>06</strong> hard traps</span>
+              </div>
+            </article>
+            <article class="community-panel certificate-panel">
+              <div class="panel-title">
+                <i data-lucide="badge-check"></i>
+                <h3>Milestone Badges</h3>
+              </div>
+              <div class="badge-row">
+                <span>7-Day Streak</span>
+                <span>Calculus Finisher</span>
+                <span>Top 10%</span>
+              </div>
+              <p>Badges make consistency visible and give buyers a reason to return.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section method" id="method">
+          <div class="section-heading split">
+            <div>
+              <p class="eyebrow">Study Method</p>
+              <h2>Every paper gets a clear solving journey</h2>
+            </div>
+            <p class="section-note">
+              This is the content students need before they trust a paid question
+              paper: format, difficulty, time limit, solution style, and what they
+              should do after checking answers.
+            </p>
+          </div>
+          <div class="method-grid">
+            <article>
+              <span>01</span>
+              <h3>Preview the idea</h3>
+              <p>Short topic promise, required formulas, and the exact skill being tested.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>Attempt under pressure</h3>
+              <p>Timed quiz mode makes the paper feel active before the PDF download.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>Study handwritten logic</h3>
+              <p>Students download your real sheet and see the natural flow of thought.</p>
+            </article>
+            <article>
+              <span>04</span>
+              <h3>Review mistakes</h3>
+              <p>The platform points students toward weak topics and re-attempt routines.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section papers" id="papers">
+          <div class="section-heading split">
+            <div>
+              <p class="eyebrow">Paper Resource Hub</p>
+              <h2>JEE paper resources, PYQ links, and focused practice routes</h2>
+              <p class="section-note standalone">
+                These cards point to curated public paper pages. The PDFs
+                are not copied into this project; students open the source page
+                directly so the links stay legitimate and up to date.
+              </p>
+            </div>
+            <div class="filter-group" aria-label="Paper filters">
+              <button class="filter active" data-filter="all">All</button>
+              <button class="filter" data-filter="main">JEE Main</button>
+              <button class="filter" data-filter="advanced">Advanced</button>
+              <button class="filter" data-filter="chapterwise">Chapter-wise</button>
+              <button class="filter" data-filter="mock">Mock/Test</button>
+              <button class="filter" data-filter="books">Books</button>
+            </div>
+          </div>
+
+          <div class="paper-grid" id="paperGrid"></div>
+        </section>
+
+        <section class="section resource-hub" id="resource-hub">
+          <div class="resource-panel">
+            <div>
+              <p class="eyebrow">Resource Layer</p>
+              <h2>Real papers first. Arena practice second. Review loop always.</h2>
+              <p>
+                The site now treats paper resources as a clean launch layer:
+                previous year papers, chapter-wise PDFs, priority-wise PYQs,
+                Top 500 questions, Open Test, and Advanced papers all sit inside one
+                clean launch panel.
+              </p>
+            </div>
+            <div class="resource-stats">
+              <span><strong>2025-2002</strong> JEE Main PYQs</span>
+              <span><strong>2019-2025</strong> PYQ books</span>
+              <span><strong>Top 500</strong> high-yield problems</span>
+              <span><strong>Mock Mode</strong> test-style practice</span>
+            </div>
+          </div>
+          <div class="resource-showcase" aria-label="Resource workflow preview">
+            <div class="resource-orbit-card main">
+              <span>01</span>
+              <strong>Choose the exact paper</strong>
+              <p>Year, shift, chapter, or topic route.</p>
+            </div>
+            <div class="resource-orbit-card">
+              <span>02</span>
+              <strong>Solve inside the arena</strong>
+              <p>Timer, score, and weak-topic feedback.</p>
+            </div>
+            <div class="resource-orbit-card">
+              <span>03</span>
+              <strong>Review like a topper</strong>
+              <p>Mark traps, formulas, and re-attempt targets.</p>
+            </div>
+          </div>
+          <div class="resource-lanes">
+            <article>
+              <i data-lucide="file-stack"></i>
+              <h3>Open a paper</h3>
+              <p>Start from year-wise and shift-wise JEE Main paper resources.</p>
+            </article>
+            <article>
+              <i data-lucide="timer-reset"></i>
+              <h3>Attempt as a mock</h3>
+              <p>Use the arena timer here, then compare accuracy and weak topics.</p>
+            </article>
+            <article>
+              <i data-lucide="notebook-pen"></i>
+              <h3>Review mistakes</h3>
+              <p>Convert every wrong answer into a tagged revision note and re-attempt.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section verified-universe" id="verified-universe">
+          <div class="universe-copy">
+            <p class="eyebrow">Resource Universe</p>
+            <h2>Many pages, many links, one premium launchpad</h2>
+            <p>
+              The project now includes dedicated pages for paper resources,
+              guided practice routing, and an upload guide. The homepage
+              stays cinematic while the extra pages make the project feel like a
+              real product, not a single demo screen.
+            </p>
+          </div>
+          <div class="universe-grid">
+            <a class="universe-card" href="pages/paper-library.html">
+              <i data-lucide="library-big"></i>
+              <span>Page 01</span>
+              <strong>Paper Library</strong>
+              <p>PYQs, chapter-wise resources, priority PDFs, books, Open Test, and Advanced paper links.</p>
+            </a>
+            <a class="universe-card" href="pages/Practice-arena.html">
+              <i data-lucide="crosshair"></i>
+              <span>Page 02</span>
+              <strong>Practice Launcher</strong>
+              <p>A polished route that sends students toward chapter practice and review loops.</p>
+            </a>
+            <a class="universe-card" href="pages/github-upload.html">
+              <i data-lucide="github"></i>
+              <span>Page 03</span>
+              <strong>GitHub Upload Guide</strong>
+              <p>Clear instructions for uploading the site, enabling GitHub Pages, and keeping resource links legal.</p>
+            </a>
+          </div>
+        </section>
+
+        <section class="section pack-preview">
+          <div class="pack-copy">
+            <p class="eyebrow">Buyer Confidence</p>
+            <h2>Show exactly why a paper pack is worth paying for</h2>
+            <p>
+              Every premium pack now has a visible promise: question depth, hint
+              support, solution clarity, and a realistic review cycle.
+            </p>
+          </div>
+          <div class="pack-table" aria-label="Premium pack comparison">
+            <div class="pack-row pack-head">
+              <span>Layer</span>
+              <span>Basic PDF</span>
+              <span>Sayan Arena Pack</span>
+            </div>
+            <div class="pack-row">
+              <span>Practice</span>
+              <span>Static questions</span>
+              <strong>Timed quiz plus PDF</strong>
+            </div>
+            <div class="pack-row">
+              <span>Review</span>
+              <span>Answer key only</span>
+              <strong>Hints, traps, and re-attempt notes</strong>
+            </div>
+            <div class="pack-row">
+              <span>Trust</span>
+              <span>No preview</span>
+              <strong>Sample download and topic filters</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="section syllabus">
+          <div class="section-heading">
+            <p class="eyebrow">Syllabus Map</p>
+            <h2>Make the store feel complete before the buyer scrolls away</h2>
+          </div>
+          <div class="syllabus-grid">
+            <article>
+              <h3>Calculus</h3>
+              <p>Limits, continuity, differentiability, AOD, integration, area, differential equations.</p>
+              <span>6 paper slots planned</span>
+            </article>
+            <article>
+              <h3>Algebra</h3>
+              <p>Quadratics, sequences, binomial theorem, complex numbers, matrices, determinants.</p>
+              <span>5 paper slots planned</span>
+            </article>
+            <article>
+              <h3>Coordinate Geometry</h3>
+              <p>Straight lines, circles, parabola, ellipse, hyperbola, tangents, normals, locus.</p>
+              <span>4 paper slots planned</span>
+            </article>
+            <article>
+              <h3>Vectors and 3D</h3>
+              <p>Dot product, cross product, planes, lines, distance, angle, projection, mixed geometry.</p>
+              <span>3 paper slots planned</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="section visual-library" id="visual-library">
+          <div class="section-heading split">
+            <div>
+              <p class="eyebrow">Visual Study Wall</p>
+              <h2>Mathematics should look intense, focused, and premium</h2>
+            </div>
+            <p class="section-note">
+              A gallery of boards, notes, graphs, geometry, and focused study scenes gives
+              the platform a bigger academic atmosphere.
+            </p>
+          </div>
+          <div class="math-gallery" aria-label="Mathematics image gallery">
+            <figure><img src="assets/math-board.svg" alt="Mathematics on a blackboard"><figcaption>Blackboard Work</figcaption></figure>
+            <figure><img src="assets/math-calculus.svg" alt="Calculus study notes"><figcaption>Calculus Notes</figcaption></figure>
+            <figure><img src="assets/math-geometry.svg" alt="Geometry study"><figcaption>Geometry Lab</figcaption></figure>
+            <figure><img src="assets/math-algebra.svg" alt="Algebra notebook"><figcaption>Algebra Drill</figcaption></figure>
+            <figure><img src="assets/math-graph.svg" alt="Formula board"><figcaption>Formula Board</figcaption></figure>
+            <figure><img src="assets/math-arena-rank.svg" alt="Student solving maths"><figcaption>Focused Attempt</figcaption></figure>
+            <figure><img src="assets/math-board.svg" alt="Equations on board"><figcaption>Equation Flow</figcaption></figure>
+            <figure><img src="assets/math-graph.svg" alt="Mathematical graph"><figcaption>Graph Thinking</figcaption></figure>
+            <figure><img src="assets/math-calculus.svg" alt="Math notebook"><figcaption>Revision Notes</figcaption></figure>
+            <figure><img src="assets/math-geometry.svg" alt="Engineering mathematics"><figcaption>Advanced Prep</figcaption></figure>
+            <figure><img src="assets/math-graph.svg" alt="Charts and statistics"><figcaption>Analytics</figcaption></figure>
+            <figure><img src="assets/math-geometry.svg" alt="Trigonometry diagram"><figcaption>Trigonometry</figcaption></figure>
+          </div>
+        </section>
+
+        <section class="section program" id="program">
+          <div class="program-image">
+            <img
+              src="assets/math-arena-hero.svg"
+              alt="Student writing mathematics notes"
+            />
+            <div class="program-image-badge">
+              <span>Mentor System</span>
+              <strong>JEE Maths</strong>
+            </div>
+          </div>
+          <div class="program-copy">
+            <p class="eyebrow">Program Design</p>
+            <h2>Hard problems, sharp strategy, and a premium study system</h2>
+            <p>
+              The platform is designed like a serious practice room: focused modules,
+              sharp topic filters, paper previews, timed attempts, confidence scoring,
+              and a complete review loop from first click to final re-attempt.
+            </p>
+            <div class="program-kpis" aria-label="Program highlights">
+              <span><strong>Timed</strong> attempt blocks</span>
+              <span><strong>Tagged</strong> weak topics</span>
+              <span><strong>Premium</strong> paper flow</span>
+            </div>
+            <div class="feature-list">
+              <div>
+                <i data-lucide="scan-line"></i>
+                <strong>Handmade Paper Showcase</strong>
+                <span>Dedicated cards for your PDFs, tags, ratings, and download CTAs.</span>
+              </div>
+              <div>
+                <i data-lucide="activity"></i>
+                <strong>Live Quiz Engine</strong>
+                <span>Instant correctness, topic tags, timer, progress, and reset flow.</span>
+              </div>
+              <div>
+                <i data-lucide="badge-check"></i>
+                <strong>Premium Trust Layer</strong>
+                <span>Testimonials, proof points, pricing, and clear purchase routes.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section paper-anatomy">
+          <div class="anatomy-copy">
+            <p class="eyebrow">Inside Each PDF</p>
+            <h2>What a buyer should feel they are getting</h2>
+            <p>
+              A premium paper page should not just say "download". It should explain
+              the structure, the difficulty, the reason the questions matter, and
+              the expected practice outcome.
+            </p>
+          </div>
+          <div class="anatomy-grid">
+            <div><strong>Question Layer</strong><span>Original mixed-format JEE Maths problems</span></div>
+            <div><strong>Hint Layer</strong><span>Minimal nudges before full solution reading</span></div>
+            <div><strong>Solution Layer</strong><span>Clean handwritten reasoning and checkpoints</span></div>
+            <div><strong>Review Layer</strong><span>Common mistakes, formula traps, and re-attempt plan</span></div>
+          </div>
+        </section>
+
+        <section class="section pricing" id="pricing">
+          <div class="section-heading">
+            <p class="eyebrow">Monetize Papers</p>
+            <h2>Pricing blocks ready for your real products</h2>
+          </div>
+          <div class="billing-toggle" aria-label="Billing toggle">
+            <button class="active" data-plan-mode="monthly">Monthly</button>
+            <button data-plan-mode="bundle">One-time Bundle</button>
+          </div>
+          <div class="pricing-grid" id="pricingGrid"></div>
+        </section>
+
+        <section class="section discuss" id="discuss">
+          <div class="section-heading split">
+            <div>
+              <p class="eyebrow">Community Layer</p>
+              <h2>Give students a reason to return after downloading</h2>
+            </div>
+            <p class="section-note">
+              These blocks can later connect to Telegram, WhatsApp, Discord, or a
+              real comment system. For now, they make the platform feel alive.
+            </p>
+          </div>
+          <div class="discussion-grid">
+            <article class="discussion-card">
+              <span>Hot Doubt</span>
+              <h3>Why does the midpoint locus become T = S1?</h3>
+              <p>Coordinate geometry doubts can be attached to exact paper questions.</p>
+            </article>
+            <article class="discussion-card">
+              <span>Common Mistake</span>
+              <h3>Using AM-GM without checking equality condition</h3>
+              <p>Every paper can surface the most dangerous shortcut students misuse.</p>
+            </article>
+            <article class="discussion-card">
+              <span>Teacher Note</span>
+              <h3>Write the reason, not only the final option</h3>
+              <p>Short notes from Sayan Kundu can make the PDFs feel more personal.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section results" id="results">
+          <div class="section-heading split">
+            <div>
+              <p class="eyebrow">Student Proof</p>
+              <h2>Make every visitor believe the papers are worth buying</h2>
+            </div>
+            <a class="btn secondary" href="#contact">
+              <i data-lucide="message-circle"></i>
+              Contact Sayan Kundu
+            </a>
+          </div>
+          <div class="testimonial-grid">
+            <blockquote>
+              <span>01</span>
+              <p>
+                "The questions feel exactly like the painful part of JEE Maths:
+                compact, tricky, and impossible to solve by formula memorization."
+              </p>
+              <cite>Arjun, Maths topper batch</cite>
+            </blockquote>
+            <blockquote>
+              <span>02</span>
+              <p>
+                "The handwritten format makes it feel personal, but the quiz layer
+                makes it trackable. That combination is rare."
+              </p>
+              <cite>Ishita, Dropper student</cite>
+            </blockquote>
+            <blockquote>
+              <span>03</span>
+              <p>
+                "I bought the calculus pack first. The solutions forced me to write
+                better arguments, not just final answers."
+              </p>
+              <cite>Rohan, JEE Maths aspirant</cite>
+            </blockquote>
+          </div>
+        </section>
+
+        <section class="section faq-contact" id="contact">
+          <div class="faq">
+            <p class="eyebrow">Questions</p>
+            <h2>FAQ</h2>
+            <div class="accordion" id="faqList"></div>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <p class="eyebrow">Buyer Lead Form</p>
+            <h2>Request Sayan Kundu's next paper drop</h2>
+            <label>
+              Name
+              <input type="text" name="name" placeholder="Your name" required />
+            </label>
+            <label>
+              Target topic
+              <select name="topic">
+                <option>Calculus mixed paper</option>
+                <option>Algebra rank booster</option>
+                <option>Coordinate geometry drill</option>
+                <option>Full JEE Maths mock</option>
+              </select>
+            </label>
+            <label>
+              Message
+              <textarea name="message" placeholder="Tell Sayan Kundu what you want next"></textarea>
+            </label>
+            <button class="btn primary" type="submit">
+              <i data-lucide="send"></i>
+              Send Interest
+            </button>
+            <p class="form-status" id="formStatus" role="status"></p>
+          </form>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div>
+          <strong>Sayan Kundu's JEE Maths Arena</strong>
+          <p>Premium question papers, timed quizzes, and focused practice.</p>
+        </div>
+        <a href="#home">Back to top</a>
+      </footer>
+    </div>
+  </body>
+</html>
